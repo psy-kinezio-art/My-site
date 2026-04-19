@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Психолог-Кинезиолог</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg-color: var(--tg-theme-bg-color, #ffffff);
+            --text-color: var(--tg-theme-text-color, #222222);
+            --hint-color: var(--tg-theme-hint-color, #777777);
+            --button-color: var(--tg-theme-button-color, #3390ec);
+            --button-text: var(--tg-theme-button-text-color, #ffffff);
+            --secondary-bg: var(--tg-theme-secondary-bg-color, #f4f4f5);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin-bottom: 15px;
+            object-fit: cover;
+            border: 3px solid var(--button-color);
+        }
+
+        h1 {
+            font-size: 24px;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: var(--hint-color);
+            font-size: 16px;
+            margin-top: 5px;
+        }
+
+        .section {
+            background-color: var(--secondary-bg);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .section h2 {
+            font-size: 18px;
+            margin-top: 0;
+            color: var(--button-color);
+        }
+
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding-bottom: 5px;
+        }
+
+        .price {
+            font-weight: bold;
+        }
+
+        .btn-main {
+            display: block;
+            width: 100%;
+            padding: 15px;            background-color: var(--button-color);
+            color: var(--button-text);
+            text-align: center;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        .description {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <!-- Замени URL на свое фото -->
+            <img src="https://via.placeholder.com/150" alt="Психолог" class="photo">
+            <h1>Анна Иванова</h1>
+            <p class="subtitle">Психолог-кинезиолог</p>
+        </div>
+
+        <div class="section">
+            <h2>Обо мне</h2>
+            <p class="description">
+                Помогаю через тело найти ответы, которые скрывает подсознание. Сочетаю классическую психологию и мягкие мышечные тесты для восстановления баланса.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Услуги</h2>
+            <div class="service-item">
+                <span>Кинезиологическая коррекция</span>
+                <span class="price">3500₽</span>
+            </div>
+            <div class="service-item">
+                <span>Психологическая консультация</span>
+                <span class="price">3000₽</span>
+            </div>
+            <div class="service-item">
+                <span>Работа со стрессом (60 мин)</span>
+                <span class="price">2500₽</span>
+            </div>
+        </div>
+
+        <button id="book-btn" class="btn-main">Записаться на прием</button>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Разворачивает приложение на весь экран
+
+        const btn = document.getElementById('book-btn');
+        btn.addEventListener('click', () => {
+            // Отправляем данные боту или открываем чат
+            tg.sendData("Хочу записаться на консультацию");
+            tg.close();
+        });
+
+        // Цвета основной кнопки под тему ТГ
+        tg.MainButton.setText("Связаться в чате");
+        tg.MainButton.show();
+        tg.MainButton.onClick(function() {
+            window.location.href = "https://t.me/daniilivanof"
+       });
+    </script>
+</body>
+</html>
